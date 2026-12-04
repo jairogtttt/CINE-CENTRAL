@@ -1,6 +1,6 @@
 ﻿from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = "django-insecure-lab12-tecsup-key"
+SECRET_KEY = "django-insecure-lab14-tecsup-key"
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
 
@@ -12,9 +12,18 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "rest_framework.authtoken",
     "corsheaders",
-    "api", "catalog",
+    "api",
+    "catalog",
+    "orders",
 ]
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+    ],
+}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -28,7 +37,8 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173", "http://localhost:5174",
+    "http://localhost:5173",
+    "http://localhost:5174",
 ]
 
 ROOT_URLCONF = "config.urls"
